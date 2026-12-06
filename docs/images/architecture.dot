@@ -1,0 +1,14 @@
+digraph cardiolens {
+ graph [rankdir=LR,bgcolor="transparent",pad="0.35",nodesep="0.5",ranksep="0.65",fontname="Arial"];
+ node [shape=box,style="rounded,filled",fontname="Arial",fontsize=12,color="#D7E6E8",fillcolor="#F5F9FB",fontcolor="#10243A",penwidth=1.5,margin="0.20,0.15"];
+ edge [color="#498A89",arrowsize=.65,penwidth=1.6];
+ csv [label="Synthetic CSV\n100,000 records",fillcolor="#E4F4F1"];
+ split [label="Validated schema\n70k / 10k / 10k / 10k"];
+ train [label="Training\n3 candidate models"];
+ validation [label="Validation\nModel selection"];
+ calibrate [label="Calibration\nSeparate split"];
+ artifacts [label="Frozen models\n+ reports",fillcolor="#D7EFEA"];
+ app [label="Streamlit application\n6 workspaces",fillcolor="#E7F0FA"];
+ test [label="Untouched test set\nMeasured performance",fillcolor="#FFF1E8"];
+ csv -> split; split -> train -> validation -> calibrate -> artifacts -> app; split -> test; artifacts -> test;
+}

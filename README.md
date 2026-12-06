@@ -6,14 +6,13 @@
 
 **An interactive, explainable machine-learning playground built on 100,000 synthetic health profiles.**
 
-[![CI](https://github.com/aditya-madhu/cardiolens/actions/workflows/ci.yml/badge.svg)](https://github.com/aditya-madhu/cardiolens/actions/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-008C82)](LICENSE)
 [![Data: synthetic](https://img.shields.io/badge/Data-Synthetic-6C8CA5)](docs/DATASET.md)
 
-[**GitHub repository**](https://github.com/aditya-madhu/cardiolens) · [**Explore features**](#-six-connected-workspaces) · [**Model results**](#-measured-results) · [**Run locally**](#-quick-start) · [**Deploy**](docs/DEPLOYMENT.md) · [**Safety & limitations**](#-important-limitations)
+[**Explore features**](#-six-connected-workspaces) · [**Model results**](#-measured-results) · [**Run locally**](#-quick-start) · [**Deploy**](docs/DEPLOYMENT.md) · [**Safety & limitations**](#-important-limitations)
 
 </div>
 
@@ -138,13 +137,13 @@ The script writes actual overview images to `docs/images/screenshots/`. Review t
 
 ## ☁️ Deploy to Streamlit Community Cloud
 
-1. Use the [published CardioLens repository](https://github.com/aditya-madhu/cardiolens). Confirm `data/` and `artifacts/` are present.
+1. Create an empty public GitHub repository and push the **complete project**, including `data/` and `artifacts/`.
 2. Visit [Streamlit Community Cloud](https://share.streamlit.io/), choose **Create app**, and select the repository's `main` branch.
 3. Set the main file path to **`app.py`**, configure **Python 3.12**, and deploy.
 4. Check each workspace, run a synthetic example prediction, test the chart filters, and inspect the Streamlit logs.
 5. Only after verification, add the real deployed URL and screenshots to this README.
 
-**Deployment status:** The [GitHub repository](https://github.com/aditya-madhu/cardiolens) exists; Streamlit Community Cloud deployment is still pending. This README will be updated with a live URL only after the app is checked. See the [step-by-step publishing guide](docs/DEPLOYMENT.md).
+**Deployment status:** GitHub repository creation and Streamlit Cloud deployment have **not** been verified. See the [step-by-step publishing guide](docs/DEPLOYMENT.md).
 
 ## 🗂️ Repository layout
 

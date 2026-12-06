@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "files": {
+    "artifacts/model_bundle.joblib": {
+      "sha256": "708cf6ad4e1e3ecb392739e038b241767f2411c44635384ab05b4994b4c69fe5",
+      "bytes": 6665453
+    },
+    "artifacts/report.json": {
+      "sha256": "0097e2c6c05b23562c44043ea12b6c1a4bd0ea7d79e6912b4a40154772765220",
+      "bytes": 109341
+    },
+    "artifacts/split_indices.npz": {
+      "sha256": "da0700bc39973d2a71d1d58dc6ecbf29926779770bc378691bf78aab1f5c2200",
+      "bytes": 295299
+    },
+    "artifacts/test_predictions.csv.gz": {
+      "sha256": "58ad4106d1cae08598dc1d9bd67c21970efd20a4f5961d83ff62856efe64f777",
+      "bytes": 671247
+    },
+    "data/heart_disease.csv.gz": {
+      "sha256": "3423b5d374485fd63c294eaa139035fe2fe1ad5368d30dfa8ace4cf172e8f43e",
+      "bytes": 2540740
+    }
+  }
+}
