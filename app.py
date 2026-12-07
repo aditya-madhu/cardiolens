@@ -383,7 +383,7 @@ def render_model_lab(df,report):
         left,right=st.columns([1,1],gap="large")
         with left:
             section("Confusion matrix")
-            fig=go.Figure(go.Heatmap(z=matrix,x=["Predicted 0","Predicted 1"],y=["Actual 0","Actual 1"],text=matrix,texttemplate="%{text:,}",textfont_size=22,colorscale=[[0,"#edf5f2"],[1,TEAL]],showscale=False,hovertemplate="%{y} → %{x}<br>%{z:,} records<extra></extra>",xgap=5,ygap=5))
+            fig=go.Figure(go.Heatmap(z=matrix,x=["Predicted 0","Predicted 1"],y=["Actual 0","Actual 1"],text=matrix,texttemplate="%{text:,}",textfont=dict(size=22,color="#10243A"),colorscale=[[0,"#edf5f2"],[1,"#83C9BE"]],showscale=False,hovertemplate="%{y} → %{x}<br>%{z:,} records<extra></extra>",xgap=5,ygap=5))
             fig.update_yaxes(autorange="reversed")
             plot(fig,key="threshold_confusion",height=310,legend=False)
         with right:
