@@ -1,0 +1,26 @@
+# Keep native Streamlit widgets, tables and charts aligned with the active theme.
+[theme.light]
+primaryColor = "#00766D"
+backgroundColor = "#F6F8FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#10243A"
+borderColor = "#D7E0E8"
+
+[theme.dark]
+primaryColor = "#008477"
+backgroundColor = "#101923"
+secondaryBackgroundColor = "#1C2B39"
+textColor = "#E8F0F6"
+borderColor = "#435464"
+
+[theme.light.sidebar]
+backgroundColor = "#10243A"
+secondaryBackgroundColor = "#20384D"
+textColor = "#E8F0F6"
+borderColor = "#435464"
+
+[theme.dark.sidebar]
+backgroundColor = "#0B1520"
+secondaryBackgroundColor = "#203246"
+textColor = "#E8F0F6"
+borderColor = "#435464"
