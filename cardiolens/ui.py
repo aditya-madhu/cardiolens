@@ -16,37 +16,30 @@ PALETTE = [TEAL, CORAL, BLUE, "#B19ACA", "#D2AE70"]
 
 CSS = """
 <style>
-  :root { --cl-navy: #10243a; --cl-teal: #008c82; --cl-muted: #687a8d; }
+  /* Inherit the active Streamlit foreground; tint surfaces relative to it. */
   html, body, [class*="css"] { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-  .stApp { background: #f6f8fb; }
   .block-container { max-width: 1440px; padding-top: 5rem; padding-bottom: 3.5rem; }
-  [data-testid="stHeader"] { background-color: rgba(246,248,251,.93); }
-  [data-testid="stSidebar"] { background: #10243a; border-right: 0; }
   [data-testid="stSidebar"] > div:first-child { padding-top: 1.65rem; }
-  [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
-  [data-testid="stSidebar"] label, [data-testid="stSidebar"] p { color: #d8e3eb; }
   [data-testid="stSidebar"] [data-testid="stRadio"] label {
     padding: .64rem .65rem; margin: .16rem 0; border-radius: 9px;
     transition: background .15s ease;
   }
-  [data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background: #1a344b; }
-  [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) { background: #204357; }
+  [data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background: rgba(128,128,128,.13); }
+  [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) { background: rgba(0,140,130,.18); }
   [data-testid="stSidebar"] [data-testid="stRadio"] [data-testid="stMarkdownContainer"] p { font-size: .94rem; }
-  [data-testid="stSidebar"] button[kind="headerNoPadding"] { color:#d8e3eb; }
-  h1, h2, h3 { color: #10243a; letter-spacing: -.025em; }
+  h1, h2, h3 { color: inherit; letter-spacing: -.025em; }
   h1 { font-size: 2.4rem !important; line-height: 1.18 !important; font-weight: 720 !important; }
   h2 { font-size: 1.52rem !important; font-weight: 680 !important; }
   h3 { font-size: 1.15rem !important; font-weight: 650 !important; }
-  [data-testid="stCaptionContainer"] { color: #687a8d; }
   .cl-brand { display:flex; align-items:center; gap:11px; margin: .4rem 0 2.5rem; }
   .cl-logo { width:38px; height:38px; background:#008c82; border-radius:11px; display:flex; align-items:center; justify-content:center; }
-  .cl-brand-name { font-size:1.52rem; font-weight:740; letter-spacing:-.045em; color:#fff; }
-  .cl-brand-sub { font-size:.65rem; letter-spacing:.17em; text-transform:uppercase; color:#8ca5b8; margin-top:1px; }
-  .cl-nav-label { color:#8ca5b8; font-size:.65rem; letter-spacing:.18em; font-weight:700; margin:0 0 .6rem .65rem; }
-  .cl-sidebar-note { border-top:1px solid #2a4155; margin-top:2.8rem; padding-top:1.25rem; font-size:.76rem; line-height:1.7; color:#9db0c0; }
+  .cl-brand-name { font-size:1.52rem; font-weight:740; letter-spacing:-.045em; color:inherit; }
+  .cl-brand-sub { font-size:.65rem; letter-spacing:.17em; text-transform:uppercase; color:inherit; opacity:.8; margin-top:1px; }
+  .cl-nav-label { color:inherit; opacity:.8; font-size:.65rem; letter-spacing:.18em; font-weight:700; margin:0 0 .6rem .65rem; }
+  .cl-sidebar-note { border-top:1px solid rgba(128,128,128,.35); margin-top:2.8rem; padding-top:1.25rem; font-size:.76rem; line-height:1.7; color:inherit; opacity:.82; }
   .cl-sidebar-dot { display:inline-block; width:7px; height:7px; background:#51c8b4; border-radius:50%; margin-right:6px; }
-  .cl-eyebrow { font-size:.69rem; text-transform:uppercase; letter-spacing:.16em; font-weight:750; color:#008c82; margin-bottom:.65rem; }
-  .cl-page-subtitle { color:#687a8d; max-width:850px; line-height:1.65; font-size:1rem; margin:.1rem 0 1.8rem; }
+  .cl-eyebrow { font-size:.69rem; text-transform:uppercase; letter-spacing:.16em; font-weight:750; color:inherit; color:color-mix(in srgb, currentColor 55%, #008c82); margin-bottom:.65rem; }
+  .cl-page-subtitle { color:inherit; opacity:.85; max-width:850px; line-height:1.65; font-size:1rem; margin:.1rem 0 1.8rem; }
   .cl-hero { position:relative; overflow:hidden; min-height:265px; background:linear-gradient(115deg,#10243a 0%,#12394b 65%,#0b5359 100%); border-radius:20px; padding:37px 42px 34px; margin: .1rem 0 1.5rem; }
   .cl-hero .cl-eyebrow { color:#80d5c6; margin-bottom:1rem; }
   .cl-hero h1 { color:#fff; font-size:2.65rem !important; max-width:630px; line-height:1.12 !important; margin:0 0 1rem; padding:0; letter-spacing:-.045em; }
@@ -55,27 +48,27 @@ CSS = """
   .cl-hero-copy { position:relative; z-index:1; max-width:73%; }
   .cl-chip-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:1.2rem; }
   .cl-chip { display:inline-block; color:#cce0e9; border:1px solid #486375; border-radius:20px; font-size:.7rem; padding:.24rem .7rem; }
-  .cl-metric { background:#fff; border:1px solid #e5ebf1; border-radius:13px; padding:1.15rem 1.3rem; min-height:132px; margin-bottom:1rem; }
-  .cl-metric-label { font-size:.7rem; font-weight:700; letter-spacing:.075em; text-transform:uppercase; color:#687a8d; }
-  .cl-metric-value { font-size:2rem; font-weight:720; line-height:1.3; color:#10243a; letter-spacing:-.04em; margin:.27rem 0 .15rem; }
+  .cl-metric { background:rgba(128,128,128,.07); border:1px solid rgba(128,128,128,.28); border-radius:13px; padding:1.15rem 1.3rem; min-height:132px; margin-bottom:1rem; }
+  .cl-metric-label { font-size:.7rem; font-weight:700; letter-spacing:.075em; text-transform:uppercase; color:inherit; }
+  .cl-metric-value { font-size:2rem; font-weight:720; line-height:1.3; color:inherit; letter-spacing:-.04em; margin:.27rem 0 .15rem; }
   .cl-metric-text { font-size:1.35rem; line-height:1.9; letter-spacing:-.025em; }
-  .cl-metric-note { font-size:.73rem; color:#7d8c9c; line-height:1.3; }
+  .cl-metric-note { font-size:.73rem; color:inherit; opacity:.8; line-height:1.3; }
   .cl-section { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:1.2rem 0 .25rem; }
   .cl-section h2 { margin:0; padding:0; }
-  .cl-section span { font-size:.75rem; color:#7b8c9b; }
-  .cl-card { background:#fff; border:1px solid #e5ebf1; border-radius:13px; padding:1.2rem 1.3rem; margin:.4rem 0 .8rem; }
+  .cl-section span { font-size:.75rem; color:inherit; opacity:.8; }
+  .cl-card { background:rgba(128,128,128,.07); border:1px solid rgba(128,128,128,.28); border-radius:13px; padding:1.2rem 1.3rem; margin:.4rem 0 .8rem; }
   .cl-card h3 { font-size:1rem !important; margin:0 0 .5rem; padding:0; }
-  .cl-card p { font-size:.87rem; line-height:1.65; color:#687a8d; margin:0; }
-  .cl-card-index { display:inline-flex; align-items:center; justify-content:center; width:27px; height:27px; border-radius:8px; background:#e7f4f1; color:#008c82; font-size:.75rem; font-weight:750; margin-bottom:.7rem; }
-  .cl-notice { border-left:3px solid #008c82; background:#eaf5f2; border-radius:0 8px 8px 0; padding:.85rem 1rem; color:#315d5b; font-size:.83rem; line-height:1.6; margin:1rem 0; }
-  .cl-result { background:linear-gradient(100deg,#e7f4f1,#f1f7fa); border:1px solid #c9e6df; border-radius:15px; padding:1.4rem 1.6rem; margin:1.2rem 0; }
+  .cl-card p { font-size:.87rem; line-height:1.65; color:inherit; margin:0; }
+  .cl-card-index { display:inline-flex; align-items:center; justify-content:center; width:27px; height:27px; border-radius:8px; background:rgba(0,140,130,.16); color:inherit; font-size:.75rem; font-weight:750; margin-bottom:.7rem; }
+  .cl-notice { border-left:3px solid #008c82; background:rgba(0,140,130,.12); border-radius:0 8px 8px 0; padding:.85rem 1rem; color:inherit; font-size:.83rem; line-height:1.6; margin:1rem 0; }
+  .cl-result { background:rgba(0,140,130,.10); border:1px solid rgba(0,140,130,.4); border-radius:15px; padding:1.4rem 1.6rem; margin:1.2rem 0; }
   .cl-result .cl-metric-value { font-size:2.5rem; }
-  .cl-divider { height:1px; background:#e3eaf0; margin:1.5rem 0; }
-  .cl-footer { color:#91a0af; font-size:.72rem; margin-top:2.4rem; border-top:1px solid #e0e7ed; padding-top:1rem; }
-  [data-testid="stForm"] { border:1px solid #e2e9ef; border-radius:14px; background:#fff; padding:1.3rem; }
+  .cl-divider { height:1px; background:rgba(128,128,128,.28); margin:1.5rem 0; }
+  .cl-footer { color:inherit; opacity:.8; font-size:.72rem; margin-top:2.4rem; border-top:1px solid rgba(128,128,128,.28); padding-top:1rem; }
+  [data-testid="stForm"] { border:1px solid rgba(128,128,128,.28); border-radius:14px; background:rgba(128,128,128,.04); padding:1.3rem; }
   [data-testid="stDataFrame"] { border-radius:10px; }
-  [data-testid="stMetric"] { background:#fff; padding:1rem; border:1px solid #e5ebf1; border-radius:12px; }
-  [data-testid="stExpander"] { border-radius:11px; background:#fff; }
+  [data-testid="stMetric"] { background:rgba(128,128,128,.07); padding:1rem; border:1px solid rgba(128,128,128,.28); border-radius:12px; }
+  [data-testid="stExpander"] { border-radius:11px; }
   [data-testid="stTabs"] button { font-size:.9rem; }
   [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button { border-radius:8px; font-weight:600; }
   [data-testid="stAlert"] { border-radius:10px; }
@@ -139,28 +132,28 @@ def notice(text):
 
 def style_plot(fig, height=330, legend=True):
     fig.update_layout(
-        template="plotly_white", height=height,
+        template=None, height=height,
         margin=dict(l=12, r=15, t=20, b=30),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, Segoe UI, sans-serif", color=NAVY, size=12),
+        font=dict(family="Inter, Segoe UI, sans-serif", size=12),
         colorway=PALETTE, showlegend=legend,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, title=None),
-        hoverlabel=dict(bgcolor="#ffffff", font_size=12),
+        hoverlabel=dict(font_size=12),
     )
-    fig.update_xaxes(gridcolor=GRID, zeroline=False, title_font_size=12)
-    fig.update_yaxes(gridcolor=GRID, zeroline=False, title_font_size=12)
+    fig.update_xaxes(zeroline=False, title_font_size=12)
+    fig.update_yaxes(zeroline=False, title_font_size=12)
     return fig
 
 
 def plot(fig, key=None, height=330, legend=True):
     st.plotly_chart(style_plot(fig, height, legend), width="stretch",
-                    config={"displayModeBar": False}, key=key)
+                    theme="streamlit", config={"displayModeBar": False}, key=key)
 
 
 def label_donut(count0, count1):
     fig = go.Figure(go.Pie(labels=["Label 0", "Label 1"], values=[count0, count1],
-                           hole=.76, marker=dict(colors=[TEAL, CORAL], line=dict(color="#f6f8fb", width=4)),
+                           hole=.76, marker=dict(colors=[TEAL, CORAL], line=dict(width=0)),
                            textinfo="none", sort=False, hovertemplate="%{label}<br>%{value:,} records · %{percent}<extra></extra>"))
     n = count0 + count1
-    fig.update_layout(annotations=[dict(text=f"<b>{count1 / n:.1%}</b><br><span style='font-size:12px;color:#687a8d'>label 1</span>" if n else "No records", x=.5, y=.5, showarrow=False, font_size=26)])
+    fig.update_layout(annotations=[dict(text=f"<b>{count1 / n:.1%}</b><br><span style='font-size:12px'>label 1</span>" if n else "No records", x=.5, y=.5, showarrow=False, font_size=26)])
     return fig
