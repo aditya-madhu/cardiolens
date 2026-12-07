@@ -7,12 +7,12 @@
 **An interactive, explainable machine-learning playground built on 100,000 synthetic health profiles.**
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://cardiolens-health.streamlit.app/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-008C82)](LICENSE)
 [![Data: synthetic](https://img.shields.io/badge/Data-Synthetic-6C8CA5)](docs/DATASET.md)
 
-[**Explore features**](#-six-connected-workspaces) · [**Model results**](#-measured-results) · [**Run locally**](#-quick-start) · [**Deploy**](docs/DEPLOYMENT.md) · [**Safety & limitations**](#-important-limitations)
+[**Live demo**](https://cardiolens-health.streamlit.app/) · [**Explore features**](#-six-connected-workspaces) · [**Model results**](#-measured-results) · [**Run locally**](#-quick-start) · [**Deploy**](docs/DEPLOYMENT.md) · [**Safety & limitations**](#-important-limitations)
 
 </div>
 
@@ -141,9 +141,9 @@ The script writes actual overview images to `docs/images/screenshots/`. Review t
 2. Visit [Streamlit Community Cloud](https://share.streamlit.io/), choose **Create app**, and select the repository's `main` branch.
 3. Set the main file path to **`app.py`**, configure **Python 3.12**, and deploy.
 4. Check each workspace, run a synthetic example prediction, test the chart filters, and inspect the Streamlit logs.
-5. Only after verification, add the real deployed URL and screenshots to this README.
+5. After verification, update the deployed URL if needed and add genuine screenshots to this README.
 
-**Deployment status:** GitHub repository creation and Streamlit Cloud deployment have **not** been verified. See the [step-by-step publishing guide](docs/DEPLOYMENT.md).
+**Live demo:** [Launch CardioLens on Streamlit Community Cloud](https://cardiolens-health.streamlit.app/). The deployment URL has been provided by the project owner; runtime verification is not recorded here. See the [step-by-step publishing guide](docs/DEPLOYMENT.md).
 
 ## 🗂️ Repository layout
 
