@@ -100,14 +100,26 @@ The complete group contains additional demographic/history features, so this is 
 
 ## 🚀 Quick start
 
-Use **Python 3.12**. Clone your published repository or extract the downloadable ZIP and open its `cardiolens/` directory.
+Use **Python 3.12**. Run the following from the folder containing `app.py`. To get a fresh copy with Git, run
+
+```sh
+git clone https://github.com/aditya-madhu/cardiolens.git
+cd cardiolens
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+**macOS and Linux**
 
 ```bash
-python -m venv .venv
-# macOS / Linux:
+python3.12 -m venv .venv
 source .venv/bin/activate
-# Windows PowerShell:
-# .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
@@ -115,6 +127,8 @@ python -m streamlit run app.py
 Browse to `http://localhost:8501`. Windows users can double-click `start.bat`; macOS/Linux users can run `bash start.sh`. The first launch requires access to Python package downloads; no API keys are needed.
 
 ### Check the project
+
+Stop Streamlit with `Ctrl+C` first. In PowerShell, replace `python` in both commands below with `.\.venv\Scripts\python.exe` to use the same environment.
 
 ```bash
 python -m pip install -r requirements-dev.txt
